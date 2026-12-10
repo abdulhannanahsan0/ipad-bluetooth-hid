@@ -1,0 +1,16 @@
+[Unit]
+Description=Laptop keyboard/mouse -> iPad over Bluetooth
+After=bluetooth.service
+Requires=bluetooth.service
+
+[Service]
+ExecStart=/usr/bin/python3 @INSTALL_DIR@/ipad_hid.py --notify-user @USER@
+Restart=on-failure
+RestartSec=3
+# Low-latency scheduling so input forwarding isn't delayed by other load
+Nice=-15
+CPUSchedulingPolicy=rr
+CPUSchedulingPriority=10
+
+[Install]
+WantedBy=multi-user.target
